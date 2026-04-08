@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBL for Leaders</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a18;--ink-mid:#4a4a45;--ink-light:#8a8a82;--paper:#f5f2eb;--warm:#ede9df;--card:#faf8f3;--green:#2d5a3d;--gl:#e8f0eb;--gm:#4a8c60;--blue:#3d4fa0;--bl:#eef0fa;--brd:rgba(26,26,24,.10);--brdm:rgba(26,26,24,.16);--brds:rgba(26,26,24,.22);--r:12px;--rs:8px;--rxs:5px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;}
+header{background:var(--ink);overflow:hidden;position:relative;}
+header::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-55deg,transparent,transparent 60px,rgba(255,255,255,.012) 60px,rgba(255,255,255,.012) 61px);pointer-events:none;}
+.hi{max-width:940px;margin:0 auto;padding:2.25rem 1.75rem 2rem;position:relative;z-index:1;}
+.ey{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,242,235,.38);margin-bottom:9px;}
+header h1{font-family:'DM Serif Display',serif;font-size:clamp(22px,4vw,34px);font-weight:400;color:#f5f2eb;line-height:1.15;margin-bottom:8px;}
+header h1 em{font-style:italic;color:rgba(245,242,235,.55);}
+.hsub{font-size:13px;color:rgba(245,242,235,.45);max-width:480px;line-height:1.65;}
+.live{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:11px;color:rgba(245,242,235,.35);}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:#5ec47a;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.85);}}
+.page{max-width:940px;margin:0 auto;padding:2rem 1.75rem 5rem;}
+.overview-card{background:var(--card);border:1px solid var(--border-strong,var(--brds));border-radius:var(--r);padding:2rem;margin-bottom:1.75rem;}
+.overview-card h2{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:1.25rem;line-height:1.25;}
+.overview-section{margin-bottom:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--brd);}
+.overview-section:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.overview-label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:5px;}
+.overview-text{font-size:13px;color:var(--ink-mid);line-height:1.7;}
+.overview-text strong{font-weight:500;color:var(--ink);}
+.overview-cta{margin-top:1.25rem;padding:10px 14px;background:var(--warm);border-radius:var(--rs);font-size:13px;color:var(--ink-mid);line-height:1.6;}
+.overview-cta strong{font-weight:500;color:var(--ink);}border:1px solid var(--brds);border-radius:var(--r);padding:1.75rem;margin-bottom:1.75rem;}
+.gh{font-family:'DM Serif Display',serif;font-size:19px;font-weight:400;margin-bottom:5px;}
+.gs{font-size:13px;color:var(--ink-mid);margin-bottom:1.25rem;line-height:1.6;}
+.grow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+.fi{flex:1;min-width:160px;}
+.fi label{display:block;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px;}
+.fi input{width:100%;padding:9px 13px;border:1px solid var(--brds);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;background:var(--paper);color:var(--ink);outline:none;transition:border-color .15s;}
+.fi input:focus{border-color:var(--green);}
+.fi input::placeholder{color:var(--ink-light);}
+.bgo{padding:10px 24px;background:var(--green);color:white;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:opacity .15s;}
+.bgo:hover{opacity:.88;}
+.bgo:disabled{opacity:.4;cursor:not-allowed;}
+#sb{display:none;align-items:center;gap:8px;padding:8px 14px;background:var(--card);border:1px solid var(--brd);border-radius:var(--rs);margin-bottom:1.5rem;font-size:13px;color:var(--ink-mid);flex-wrap:wrap;}
+#sb.vis{display:flex;}
+.sbn{font-weight:500;color:var(--ink);}
+.sep{color:var(--brds);}
+.sbb{display:none;padding:2px 9px;background:var(--gl);color:var(--green);border-radius:20px;font-size:11px;font-weight:500;}
+.sb-reset{margin-left:auto;padding:3px 10px;font-size:11px;border:1px solid var(--brdm);border-radius:20px;background:transparent;color:var(--ink-light);font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;}
+.sb-reset:hover{background:var(--warm);color:var(--ink-mid);}
+#pv{display:none;}
+.pl{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light);margin-bottom:1rem;}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;}
+.sc{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:1rem 1.1rem;cursor:pointer;transition:border-color .15s,transform .12s;display:flex;flex-direction:column;}
+.sc:hover:not(.tk):not(.mn){border-color:var(--brds);transform:translateY(-2px);}
+.sc.tk{background:#f0ede6;border-color:transparent;cursor:not-allowed;opacity:.58;}
+.sc.mn{border-color:var(--green);background:var(--gl);}
+.scn{font-size:10px;font-style:italic;font-family:'DM Serif Display',serif;color:var(--ink-light);margin-bottom:4px;}
+.sct{font-family:'DM Serif Display',serif;font-size:15px;font-weight:400;line-height:1.25;margin-bottom:6px;color:var(--ink);}
+.sc.tk .sct{color:#8a8a82;}
+.sc.mn .sct{color:var(--green);}
+.sctg{font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;border:1px solid var(--brdm);color:var(--ink-mid);display:inline-block;margin-bottom:7px;width:fit-content;}
+.sc.mn .sctg{border-color:var(--gm);color:var(--green);}
+.scs{font-size:12px;color:var(--ink-mid);line-height:1.5;flex:1;margin-bottom:10px;}
+.sc.tk .scs{color:#8a8a82;}
+.scf{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ink-light);padding-top:8px;border-top:1px solid var(--brd);}
+.sc.mn .scf{border-color:rgba(45,90,61,.15);}
+.bpk{padding:4px 11px;background:var(--ink);color:var(--paper);border:none;border-radius:var(--rxs);font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.tkb{font-size:11px;color:#8a8a82;font-style:italic;}
+.mnb{font-size:11px;color:var(--green);font-weight:500;}
+.ov{display:none;position:fixed;inset:0;background:rgba(26,26,24,.5);z-index:200;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;backdrop-filter:blur(2px);}
+.ov.open{display:flex;}
+.modal{background:var(--card);border-radius:var(--r);max-width:640px;width:100%;border:1px solid var(--brds);margin:auto;overflow:visible;}
+.mh{background:var(--ink);padding:1.6rem 1.9rem;color:#f5f2eb;}
+.mey{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,242,235,.4);margin-bottom:6px;}
+.mti{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;margin-bottom:10px;line-height:1.2;}
+.mtr{font-size:13px;color:rgba(245,242,235,.68);line-height:1.65;}
+.mb{padding:1.5rem 1.9rem;}
+.ms{margin-bottom:1.25rem;}
+.ml{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light);margin-bottom:8px;}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+@media(max-width:440px){.rg{grid-template-columns:1fr;}}
+.rc{background:var(--warm);border-radius:var(--rs);padding:10px 12px;border:1px solid var(--brd);}
+.rcn{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px;}
+.rcd{font-size:12px;color:var(--ink-mid);line-height:1.45;}
+.cl{list-style:none;}
+.cl li{font-size:13px;color:var(--ink-mid);padding:5px 0 5px 14px;border-bottom:1px solid var(--brd);line-height:1.5;position:relative;}
+.cl li:last-child{border-bottom:none;}
+.cl li::before{content:'—';position:absolute;left:0;color:var(--ink-light);}
+.tp{display:flex;flex-wrap:wrap;gap:5px;}
+.tpl{font-size:11px;padding:3px 9px;border:1px solid var(--brds);border-radius:20px;color:var(--ink-mid);}
+.mf{padding:1rem 1.9rem;border-top:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.mfm{font-size:12px;color:var(--ink-light);}
+.mfb{display:flex;gap:7px;}
+.bcl{padding:8px 14px;background:transparent;border:1px solid var(--brds);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink-mid);cursor:pointer;}
+.bcl:hover{background:var(--warm);}
+.bcf{padding:8px 18px;background:var(--green);border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:white;cursor:pointer;}
+.bcf:hover{opacity:.88;}
+.bcf:disabled{opacity:.4;cursor:not-allowed;}
+#sv{display:none;}
+#sv.vis{display:block;}
+.sban{background:var(--ink);border-radius:var(--r);overflow:visible;margin-bottom:1.5rem;}
+.sbh{padding:1.75rem 2rem;}
+.sbey{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,242,235,.4);margin-bottom:7px;}
+.sbti{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;color:#f5f2eb;margin-bottom:12px;line-height:1.2;}
+.sbtr{font-size:14px;color:rgba(245,242,235,.75);line-height:1.7;max-width:640px;}
+.sbmr{display:flex;gap:8px;padding:1rem 2rem;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;}
+.sbc{font-size:11px;padding:4px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;color:rgba(245,242,235,.6);}
+.sc2{display:grid;grid-template-columns:1fr 240px;gap:1.5rem;}
+@media(max-width:660px){.sc2{grid-template-columns:1fr;}}
+.prog-bar{display:flex;gap:4px;margin-bottom:1.1rem;}
+.prog-dot{height:4px;border-radius:2px;flex:1;background:var(--brdm);transition:background .2s;}
+.prog-dot.done{background:var(--green);}
+.prog-dot.act{background:var(--green);opacity:.45;}
+.stcard{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);overflow:visible;}
+.stch{padding:1.25rem 1.5rem;border-bottom:1px solid var(--brd);}
+.stcey{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+.stcti{font-family:'DM Serif Display',serif;font-size:21px;font-weight:400;line-height:1.2;margin-bottom:8px;}
+.stcde{font-size:13px;color:var(--ink-mid);line-height:1.7;}
+.stcb{padding:1.25rem 1.5rem;}
+.aib{display:flex;gap:10px;background:var(--bl);border:1px solid rgba(61,79,160,.13);border-radius:var(--rs);padding:11px 14px;margin-bottom:1.1rem;}
+.aiic{font-size:16px;flex-shrink:0;margin-top:1px;}
+.aitx{font-size:13px;color:var(--blue);line-height:1.6;}
+.aitx strong{font-weight:500;}
+.tasks{display:flex;flex-direction:column;gap:6px;}
+.task{display:flex;gap:9px;padding:9px 12px;background:var(--warm);border-radius:var(--rs);border:1px solid var(--brd);}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;margin-top:7px;}
+.ttx{font-size:13px;color:var(--ink-mid);line-height:1.55;}
+.ttx strong{font-weight:500;color:var(--ink);}
+.snav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:1.1rem;}
+.sni{font-size:12px;color:var(--ink-light);}
+.bsn{padding:7px 16px;border-radius:var(--rs);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;}
+.bprev{background:transparent;border:1px solid var(--brds);color:var(--ink-mid);}
+.bprev:hover{background:var(--warm);}
+.bprev:disabled{opacity:.35;cursor:not-allowed;}
+.bnxt{background:var(--green);border:none;color:white;font-weight:500;}
+.bnxt:hover{opacity:.88;}
+.roles-sidebar{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);overflow:visible;}
+.tip-wrap{position:relative;display:inline-flex;align-items:center;gap:5px;}
+.tip-q{width:15px;height:15px;border-radius:50%;border:1px solid var(--brdm);background:var(--warm);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:var(--ink-light);cursor:help;flex-shrink:0;line-height:1;}
+.tip-box{display:none;position:fixed;width:230px;background:#1a1a18;color:#f5f2eb;font-size:12px;line-height:1.55;padding:9px 12px;border-radius:var(--rs);z-index:500;font-weight:400;pointer-events:none;transform:translateX(-50%);}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#1a1a18;}
+.tip-wrap:hover .tip-box,.tip-wrap:focus-within .tip-box{display:block;}
+.res-card{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);overflow:hidden;margin-top:3rem;}
+.res-head{padding:1.1rem 1.5rem;border-bottom:1px solid var(--brd);background:var(--warm);display:flex;align-items:baseline;gap:10px;}
+.res-ey{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light);}
+.res-ti{font-size:15px;font-weight:500;color:var(--ink);}
+.res-body{padding:1.25rem 1.5rem;}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.res-item{padding:1rem 1.1rem;border:1px solid var(--brd);border-radius:var(--rs);background:var(--paper);}
+.res-item.res-hidden{display:none;}
+.res-cat{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-light);margin-bottom:5px;}
+.res-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px;line-height:1.35;}
+.res-desc{font-size:12px;color:var(--ink-mid);line-height:1.5;}
+.res-link{display:inline-block;margin-top:7px;font-size:11px;color:var(--green);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(45,90,61,.25);}
+.res-link:hover{border-bottom-color:var(--green);}
+.res-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--brd);}
+.btn-res-toggle{padding:7px 18px;font-size:13px;border:1px solid var(--border-med,var(--brdm));border-radius:20px;background:transparent;color:var(--ink-mid);font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .15s;}
+.btn-res-toggle:hover{background:var(--warm);}
+.res-count{font-size:12px;color:var(--ink-light);}
+.tkh{padding:.85rem 1rem .75rem;border-bottom:1px solid var(--brd);background:var(--warm);}
+.tkl{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:3px;}
+.tkt{font-size:14px;font-weight:500;color:var(--ink);}
+.tkb2{padding:1rem;}
+.pres-structure{background:var(--warm);border-radius:var(--rs);padding:1rem 1.1rem;margin-bottom:1rem;}
+.ps-label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.75rem;}
+.ps-items{display:flex;flex-direction:column;gap:8px;}
+.ps-item{display:flex;gap:10px;align-items:flex-start;}
+.ps-num{width:20px;height:20px;border-radius:50%;background:var(--green);color:white;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.ps-tx{font-size:13px;color:var(--ink-mid);line-height:1.55;}
+.ps-tx strong{font-weight:500;color:var(--ink);}
+.del-divider{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.85rem;padding-top:.25rem;}
+.delsec{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);overflow:visible;margin-top:1rem;}
+.delh-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1.1rem 1.5rem;background:var(--warm);border:none;border-bottom:1px solid var(--brd);font-family:'DM Sans',sans-serif;cursor:pointer;text-align:left;transition:background .15s;}
+.delh-btn:hover{background:#e5e1d6;}
+.del-arrow{font-size:16px;color:var(--ink-light);transition:transform .2s;flex-shrink:0;}
+.del-arrow.open{transform:rotate(180deg);}
+.deley{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light);margin-bottom:4px;}
+.delti{font-size:15px;font-weight:500;color:var(--ink);}
+.delsub{font-size:13px;color:var(--ink-mid);margin-top:3px;}
+.delbd{padding:1.1rem 1.5rem;}
+.delg{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;}
+.dopt{border:1.5px solid var(--brdm);border-radius:var(--rs);padding:.95rem 1rem;cursor:pointer;transition:border-color .15s,background .15s;position:relative;}
+.dopt:hover{border-color:var(--gm);background:var(--gl);}
+.dopt.sel{border-color:var(--green);background:var(--gl);}
+.dopl{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);margin-bottom:5px;}
+.dopt.sel .dopl{color:var(--gm);}
+.dopn{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px;}
+.dopd{font-size:12px;color:var(--ink-mid);line-height:1.5;}
+.dck{position:absolute;top:9px;right:9px;width:17px;height:17px;border-radius:50%;background:var(--green);display:none;align-items:center;justify-content:center;font-size:9px;color:white;}
+.dopt.sel .dck{display:flex;}
+.dcho{font-size:13px;color:var(--ink-mid);padding:10px 13px;background:var(--gl);border-radius:var(--rs);border:1px solid rgba(45,90,61,.2);line-height:1.6;display:none;}
+.dcho.vis{display:block;}
+.dcho strong{color:var(--green);font-weight:500;}
+.bchg{margin-top:8px;padding:5px 12px;font-size:12px;border:1px solid var(--brds);border-radius:20px;background:transparent;color:var(--ink-mid);font-family:'DM Sans',sans-serif;cursor:pointer;}
+.bchg:hover{background:var(--warm);}
+.comp-hero{background:var(--green);border-radius:var(--r) var(--r) 0 0;padding:1.25rem 1.6rem;display:flex;align-items:center;gap:14px;}
+.comp-ck{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:16px;color:white;flex-shrink:0;}
+.comp-title{font-family:'DM Serif Display',serif;font-size:19px;font-weight:400;color:white;margin-bottom:2px;}
+.comp-sub{font-size:12px;color:rgba(255,255,255,.75);}
+.comp-body{background:var(--card);border:1px solid var(--accent,var(--green));border-top:none;border-radius:0 0 var(--r) var(--r);padding:1.4rem 1.6rem;}
+.comp-rl{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.9rem;}
+.comp-checks{display:flex;flex-direction:column;gap:8px;margin-bottom:1.25rem;}
+.comp-cr{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-mid);line-height:1.55;}
+.comp-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;margin-top:5px;}
+.comp-back{padding:6px 14px;font-size:12px;border:1px solid var(--brds);border-radius:20px;background:transparent;color:var(--ink-mid);font-family:'DM Sans',sans-serif;cursor:pointer;}
+.comp-back:hover{background:var(--warm);}
+#completion-banner{border-radius:var(--r);overflow:hidden;margin-bottom:1rem;}align-items:center;gap:7px;margin-top:10px;padding:8px 16px;background:var(--ink);color:#f5f2eb;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .15s;text-decoration:none;}
+.bclaude:hover{opacity:.82;}
+.bclaude-icon{font-size:14px;}
+#preview-banner{display:none;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#2d2d28;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(245,242,235,.6);flex-wrap:wrap;}
+#preview-banner.vis{display:flex;}
+.pb-label{display:flex;align-items:center;gap:8px;}
+.pb-dot{width:7px;height:7px;border-radius:50%;background:#f0a500;flex-shrink:0;}
+.pb-exit{padding:4px 12px;font-size:11px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:transparent;color:rgba(245,242,235,.6);font-family:'DM Sans',sans-serif;cursor:pointer;}
+.pb-exit:hover{background:rgba(255,255,255,.07);}
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--paper);padding:8px 18px;border-radius:var(--rs);font-size:13px;opacity:0;transition:opacity .22s,transform .22s;pointer-events:none;z-index:400;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.sp{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-right:4px;}
+@keyframes sp{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="ey" id="site-eyebrow" style="cursor:default;">Global Leadership Seminar · Problem-Based Learning</div>
+    <h1 id="site-title" style="cursor:default;">PBL <em>for</em> Leaders</h1>
+    <p class="hsub">A problem-based learning simulation grounded in <em>Generation Z Goes to College</em> (Seemiller &amp; Grace, 2016). Claim your scenario, then follow the 6-step guide.</p>
+    <div class="live">Live session — selections visible across all devices</div>
+  </div>
+</header>
+<div id="preview-banner">
+  <div class="pb-label"><div class="pb-dot"></div><span>Preview mode — scenario cards visible. Claims are read-only. Triple-click the title to exit.</span></div>
+  <button class="pb-exit" onclick="exitPreview()">Exit preview</button>
+</div>
+<div class="page">
+
+<div class="overview-card">
+  <h2>Before you get started, read this.</h2>
+  <div class="overview-section">
+    <div class="overview-label">What this is</div>
+    <div class="overview-text">Today's activity is a leadership simulation — not a classroom exercise, and definitely not a group project in the usual sense. You are walking into a situation with real constraints, competing interests, and no clean answer. Your job is to lead through it anyway.</div>
+  </div>
+  <div class="overview-section">
+    <div class="overview-label">Why these scenarios</div>
+    <div class="overview-text">Every scenario in this simulation is grounded in issues your generation has identified as urgent: racial equity, mental health, climate, LGBTQ+ rights, immigration, financial insecurity. These aren't curated for shock value. They're drawn from the cares and concerns chapter of <em>Gen Z Goes to College</em> and from situations that have unfolded, in one way or another, on campuses just like this one.</div>
+  </div>
+  <div class="overview-section">
+    <div class="overview-label">What you're being asked to practice</div>
+    <div class="overview-text">Leadership under uncertainty. The ability to ask good questions, gather what you need, hold multiple perspectives at once, and make a defensible decision — not a perfect one. Pay attention to how your group is working together, not just what you're producing.</div>
+  </div>
+  <div class="overview-section">
+    <div class="overview-label">A note on using AI tools</div>
+    <div class="overview-text">You'll have access to Claude during this simulation. That's intentional. Leaders use available resources. But be deliberate: AI can help you understand a framework, research a policy approach, or stress-test an argument. <strong>It cannot tell you what your group believes is worth fighting for.</strong> The thinking has to be yours.</div>
+  </div>
+  <div class="overview-cta">
+    <strong>When you're ready:</strong> find your group → open the tool → claim your scenario → begin.
+  </div>
+</div>
+
+<div id="gate">
+  <div class="gh">Enter your group to begin</div>
+  <div class="gs">Enter your name and your group's name. Coordinate with your group before claiming — only one person needs to claim on behalf of the group. Each scenario can only be held by one group.</div>
+  <div class="grow">
+    <div class="fi"><label for="inn">Your name</label><input type="text" id="inn" placeholder="First and last name" autocomplete="off"/></div>
+    <div class="fi" style="max-width:160px;"><label for="ing">Group name</label><input type="text" id="ing" placeholder="e.g. The Advocates" autocomplete="off"/></div>
+    <button class="bgo" onclick="enter()">Enter session</button>
+  </div>
+</div>
+<div id="sb">
+  <span class="sbn" id="sbn"></span><span class="sep">·</span>
+  <span id="sbg"></span><span class="sep">·</span>
+  <span id="sba"></span>
+  <span class="sbb" id="sbb"></span>
+  <button class="sb-reset" onclick="resetSession()" title="Re-enter your name or group number">Not you?</button>
+</div>
+<div id="pv">
+  <div class="pl">Choose your group's scenario</div>
+  <div class="cg" id="cg"></div>
+</div>
+<div id="sv">
+  <div class="sban">
+    <div class="sbh">
+      <div class="sbey" id="svey"></div>
+      <div class="sbti" id="svti"></div>
+      <div class="sbtr" id="svtr"></div>
+    </div>
+    <div class="sbmr">
+      <span class="sbc" id="svtag"></span>
+      <span class="sbc" id="svtm"></span>
+      <span class="sbc" id="svsz"></span>
+    </div>
+  </div>
+  <div class="sc2">
+    <div>
+      <div class="stcard">
+        <div class="stch">
+          <div class="prog-bar" id="prog-bar"></div>
+          <div class="stcey" id="stey"></div>
+          <div class="stcti" id="stti"></div>
+          <div class="stcde" id="stde"></div>
+        </div>
+        <div class="stcb">
+          <div class="aib" id="aib" style="display:none;"><div class="aiic">🤖</div><div class="aitx" id="aitx"></div></div>
+          <div class="tasks" id="tasks"></div>
+          <div class="snav">
+            <button class="bsn bprev" id="bprev" onclick="nav(-1)" disabled>← Previous</button>
+            <span class="sni" id="sni"></span>
+            <button class="bsn bnxt" id="bnxt" onclick="nav(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="completion-banner" style="display:none;">
+        <div class="comp-hero">
+          <div class="comp-ck">✓</div>
+          <div>
+            <div class="comp-title">All 6 steps complete</div>
+            <div class="comp-sub">Your group has worked through the full PBL simulation. Time to present.</div>
+          </div>
+        </div>
+        <div class="comp-body">
+          <div class="comp-rl">Before you present, make sure your group can answer these:</div>
+          <div class="comp-checks">
+            <div class="comp-cr"><div class="comp-dot"></div><span>Can you describe the scenario in 30 seconds for someone who hasn't read it?</span></div>
+            <div class="comp-cr"><div class="comp-dot"></div><span>Have you named the single hardest tension your group had to navigate?</span></div>
+            <div class="comp-cr"><div class="comp-dot"></div><span>Can you explain not just what your strategy is, but why you chose it over the alternatives?</span></div>
+            <div class="comp-cr"><div class="comp-dot"></div><span>Have you agreed on one leadership insight to leave the class with?</span></div>
+          </div>
+          <button class="comp-back" onclick="goStep(5)">← Back to Step 6</button>
+        </div>
+      </div>
+
+      <div class="delsec" id="delsec">
+        <button class="delh-btn" onclick="toggleDel()" id="delh-btn">
+          <div>
+            <div class="deley">Step 5 · <span class="tip-wrap">Presentation guide<span class="tip-q">?</span><span class="tip-box">A deliverable is the concrete output your group produces — it makes your thinking visible and gives the class something specific to respond to. Choosing a format means deciding how best to communicate your strategy, not just what the strategy is.</span></span></div>
+            <div class="delti">What your group will share with the class</div>
+            <div class="delsub" id="delsub-preview">Choose your format and review the 4-part presentation structure.</div>
+          </div>
+          <span class="del-arrow" id="del-arrow">▾</span>
+        </button>
+        <div class="delbd" id="delbd-inner" style="display:none;">
+          <div class="pres-structure" id="pres-structure">
+            <div class="ps-label">Every group covers these four parts</div>
+            <div class="ps-items">
+              <div class="ps-item"><div class="ps-num">1</div><div class="ps-tx"><strong>Set the scene.</strong> Briefly describe your scenario: the trigger, the stakeholders, and what made it urgent. (30–45 seconds)</div></div>
+              <div class="ps-item"><div class="ps-num">2</div><div class="ps-tx"><strong>Name the tension.</strong> What was the hardest part of this problem? What competing values or interests did your group have to navigate? (45–60 seconds)</div></div>
+              <div class="ps-item"><div class="ps-num">3</div><div class="ps-tx"><strong>Present your strategy.</strong> Share your proposed solution and the reasoning behind it. Not just what you decided, but why. (60–90 seconds, using your chosen format below)</div></div>
+              <div class="ps-item"><div class="ps-num">4</div><div class="ps-tx"><strong>Leave the class with one insight.</strong> What does your scenario reveal about leadership that the rest of the class should carry into their own work? (30 seconds)</div></div>
+            </div>
+          </div>
+          <div class="del-divider">Choose your format for part 3</div>
+          <div class="dcho" id="dcho"></div>
+          <div class="delg" id="delg"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="roles-sidebar" id="roles-sidebar" style="position:sticky;top:1.5rem;">
+        <div class="tkh"><div class="tkl">Your group's scenario</div><div class="tkt">Roles &amp; constraints</div></div>
+        <div class="tkb2" id="rrb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-card">
+    <div class="res-head">
+      <span class="res-ey">Further reading</span>
+      <span class="res-ti">Resources for Problem-Based Learning</span>
+    </div>
+    <div class="res-body">
+      <div class="res-grid">
+        <div class="res-item">
+          <div class="res-cat">Core text</div>
+          <div class="res-name">Generation Z Goes to College — Ch. 6</div>
+          <div class="res-desc">Seemiller &amp; Grace (2016). The foundational text for this simulation. Navigate to Chapter 6 for the cares and concerns that ground each scenario. Requires NCCU login.</div>
+          <a class="res-link" href="https://ebookcentral-proquest-com.nccu.idm.oclc.org/lib/nccu-ebooks/detail.action?docID=4305728" target="_blank" rel="noopener">Open via NCCU Library →</a>
+        </div>
+        <div class="res-item">
+          <div class="res-cat">Field guide</div>
+          <div class="res-name">Problem Analysis Guide</div>
+          <div class="res-desc">Tearfund (2017). A practical step-by-step guide to analyzing complex problems in community and organizational contexts. Useful for scaffolding Step 2.</div>
+          <a class="res-link" href="https://prevention-collaborative.org/wp-content/uploads/2021/08/2017-tearfund-problem-analysis-guide-en.pdf" target="_blank" rel="noopener">Open PDF →</a>
+        </div>
+        <div class="res-item">
+          <div class="res-cat">Framework</div>
+          <div class="res-name">Problem-Solving Process</div>
+          <div class="res-desc">Community Tool Box, University of Kansas. Covers how to analyze community-level problems and develop solutions — directly aligned with the scenarios in this simulation.</div>
+          <a class="res-link" href="https://ctb.ku.edu/en/table-of-contents/analyze/analyze-community-problems-and-solutions/problem-solving-process/main" target="_blank" rel="noopener">Open resource →</a>
+        </div>
+        <div class="res-item res-hidden">
+          <div class="res-cat">Quick read</div>
+          <div class="res-name">Five Easy Steps to Analyze Any Problem</div>
+          <div class="res-desc">Forrester. A concise, accessible breakdown of problem analysis steps — good for groups who need a quick orienting framework before Step 2.</div>
+          <a class="res-link" href="https://www.forrester.com/blogs/fiveeasystepstoanalyzeanyproblem/" target="_blank" rel="noopener">Open article →</a>
+        </div>
+        <div class="res-item res-hidden">
+          <div class="res-cat">Applied guide</div>
+          <div class="res-name">Problem Analysis in Practice</div>
+          <div class="res-desc">Indeed Career Advice. Explains problem analysis as a workplace skill — useful for connecting the simulation to professional leadership contexts.</div>
+          <a class="res-link" href="https://ca.indeed.com/career-advice/career-development/problem-analysis" target="_blank" rel="noopener">Open article →</a>
+        </div>
+        <div class="res-item res-hidden">
+          <div class="res-cat">Writing &amp; framing</div>
+          <div class="res-name">How to Focus Your Problem Statement</div>
+          <div class="res-desc">Harvard Graduate School of Education. Tips for identifying core issues and writing a focused problem statement — directly supports the Step 2 task: "The core problem is..."</div>
+          <a class="res-link" href="https://communicate.gse.harvard.edu/sites/g/files/omnuum10511/files/commlab/files/how_to_focus_your_problem_statement_tips_for_identifying_core_issues_2.pdf" target="_blank" rel="noopener">Open PDF →</a>
+        </div>
+        <div class="res-item res-hidden">
+          <div class="res-cat">PBL pedagogy</div>
+          <div class="res-name">Problem-Based Learning</div>
+          <div class="res-desc">Cornell University Center for Teaching Innovation. Explains the pedagogical foundation of PBL and how to design effective problems — useful context for understanding why this simulation is structured the way it is.</div>
+          <a class="res-link" href="https://teaching.cornell.edu/teaching-resources/active-collaborative-learning/problem-based-learning" target="_blank" rel="noopener">Open resource →</a>
+        </div>
+        <div class="res-item res-hidden">
+          <div class="res-cat" style="color:#c0392b;">▶ Video</div>
+          <div class="res-name">The Art of Problem Solving — Ginny Clarke</div>
+          <div class="res-desc">Ginny Clarke, former Director of Leadership Staffing at Google and conscious leadership expert. A practitioner's perspective on what leadership looks like in real organizational contexts — relevant to the advocacy and decision-making work in Steps 4 and 5.</div>
+          <a class="res-link" href="https://www.youtube.com/watch?v=sdn7GSEYRVI" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+        <div class="res-item res-hidden">
+          <div class="res-cat" style="color:#c0392b;">▶ Video</div>
+          <div class="res-name">How to Solve Big Problems Without Big Risk</div>
+          <div class="res-desc">A short video on iterative problem-solving — how to break complex challenges into smaller, testable steps. Useful for groups working through Steps 3 and 4 when the scale of their scenario feels overwhelming.</div>
+          <a class="res-link" href="https://www.youtube.com/watch?v=Po1YVzoiiyc" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </div>
+      <div class="res-toggle">
+        <button class="btn-res-toggle" id="res-toggle-btn" onclick="toggleResources()">Show all 9 resources</button>
+        <span class="res-count" id="res-count">Showing 3 of 9</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="ov" id="ov" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="mh"><div class="mey" id="mey"></div><div class="mti" id="mti"></div><div class="mtr" id="mtr"></div></div>
+    <div class="mb">
+      <div class="ms"><div class="ml"><span class="tip-wrap">Roles your group will play<span class="tip-q">?</span><span class="tip-box">A role is a character with a specific position, goal, and blind spot. Your job is to think and advocate from that perspective — even when you personally disagree.</span></span></div><div class="rg" id="mroles"></div></div>
+      <div class="ms"><div class="ml"><span class="tip-wrap">Constraints<span class="tip-q">?</span><span class="tip-box">Constraints are conditions you cannot change. They make the problem realistic — your solution must work within these limits.</span></span></div><ul class="cl" id="mcon"></ul></div>
+      <div class="ms"><div class="ml">Leadership concepts</div><div class="tp" id="mth"></div></div>
+    </div>
+    <div class="mf">
+      <span class="mfm" id="mmeta"></span>
+      <div class="mfb">
+        <button class="bcl" onclick="closeModal()">Go back</button>
+        <button class="bcf" id="bcf" onclick="claimIt()">Claim for our group</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+const SK='genz_v5_claims',DKP='genz_v5_del_',STP='genz_v5_step_';
+let user=null,grp=null,cid=null,step=0,claims={},mid=null,cdel=null;
+let titleClicks=0,titleTimer=null,previewMode=false;
+const steps=[
+  {n:1,label:"Scenario context",sub:"Read & understand",col:"#2d5a3d",ey:"Step 1 of 6 · Introduction",ti:"Understand your scenario",de:"Before anything else, your group needs a shared understanding of the situation. Read the scenario above together. Everyone should be able to explain the triggering incident and name who is affected, and how.",ai:false,tasks:[{s:"Read aloud.",t:" One person reads the scenario trigger at the top of the page so the whole group starts from the same place."},{s:"Name the stakeholders.",t:" Beyond your four assigned roles, who else is affected? Try to name at least two groups not in the room."},{s:"Surface the tension.",t:" What makes this genuinely hard? What happens if no one acts? Who bears the cost?"},{s:"Step into your role.",t:" Each person reads their role card (see Roles & Constraints to the right). What does your character want? What are they afraid of?"}]},
+  {n:2,label:"Problem definition",sub:"Clarify before solving",col:"#2d5a3d",ey:"Step 2 of 6 · Define",ti:"Define the problem before solving it",de:"The most common leadership mistake is jumping to solutions before agreeing on what the actual problem is. This step slows the group down on purpose. Use your roles to reveal that the same situation looks different depending on where you sit.",ai:false,tasks:[{s:"State the problem.",t:" Each person completes this sentence from their role's point of view: 'The core problem is...' Compare answers. They probably differ."},{s:"Find the root cause.",t:" The incident in the scenario is a symptom. What structural or systemic condition allowed it to happen?"},{s:"Write one shared problem statement.",t:' Agree on: "The core problem is ___, caused by ___, and it impacts ___ most directly."'},{s:"Assign roles formally.",t:" Each person owns one role for the simulation. If your group has fewer than four members, one person holds two roles."}]},
+  {n:3,label:"Research & inquiry",sub:"Evidence before strategy",col:"#3d4fa0",ey:"Step 3 of 6 · Research",ti:"Research your issue",de:"Good leadership decisions are grounded in evidence. Research your issue from multiple angles, and let your role shape the questions you ask. Your character would need to know different things than another character would.",ai:true,aiText:"AI assistance is encouraged here. Ask Claude or another tool for: relevant statistics, examples from other campuses, expert perspectives, or the strongest counterarguments to your instincts. Evaluate what you find. Your group decides what's trustworthy.",tasks:[{s:"Divide the research.",t:" One person per angle: data & statistics, campus context, national examples, opposing views."},{s:"Ask from your role.",t:" Each character formulates one research question only their role would think to ask."},{s:"Find the counterargument.",t:" Actively look for evidence that complicates your group's instincts. Strong leaders anticipate the toughest objections."},{s:"Share and synthesize.",t:" What does your group now agree on? Where is there still real uncertainty?"}]},
+  {n:4,label:"Brainstorm & strategy",sub:"Test ideas through roles",col:"#3d4fa0",ey:"Step 4 of 6 · Strategize",ti:"Develop your strategy",de:"Now generate solutions, but use your roles to stress-test them. Every idea that sounds good to one stakeholder probably creates a problem for another. That friction is where the learning is.",ai:true,aiText:"AI can help you see what options exist and anticipate objections. Try: 'What are three ways a university might approach [your issue]?' or 'What objections would a VP of Finance raise to this proposal?' Use AI to challenge your thinking. The decision about which strategy your group commits to, and why, needs to be yours.",tasks:[{s:"Generate without judging.",t:" 5 minutes, no criticism. Everyone proposes at least one solution. Write them all down."},{s:"Role-play the objections.",t:" For your best two ideas, each character voices the objection their role would raise. This is where weak strategies break."},{s:"Evaluate with criteria.",t:" Is it feasible this semester? Is it fair to all stakeholders? Does it address the root cause, not just the symptom?"},{s:"Choose and specify.",t:" One primary strategy: what exactly happens, who is responsible, by when, and how will you know it worked?"}]},
+  {n:5,label:"Action plan & pitch",sub:"Present your proposal",col:"#2d5a3d",ey:"Step 5 of 6 · Present",ti:"Pitch your action plan",de:"You're not just presenting. You're simulating advocacy. Stay in your roles. Your plan doesn't need to be perfect; it needs to be defensible. Choose your deliverable format below, then prepare together.",ai:false,tasks:[{s:"Choose your deliverable.",t:" Select a format from the panel below. All three options meet the same learning goals. Pick what fits your group's strengths."},{s:"Structure your pitch.",t:" Cover four things: what the problem is, why it exists, your proposed solution, and your first concrete steps."},{s:"Assign speaking roles.",t:" Every group member should speak. Who opens? Who presents evidence? Who makes the ask? Who handles pushback?"},{s:"Anticipate tough questions.",t:" Prepare for at least two hard questions. What's the strongest objection to your plan?"}]},
+  {n:6,label:"Debrief & reflection",sub:"Extract the leadership lessons",col:"#2d5a3d",ey:"Step 6 of 6 · Reflect",ti:"Step back and reflect",de:"The debrief is where the learning becomes explicit. Step out of your role and examine what just happened: in your group's process, in the class's range of responses, and in what this reveals about leadership.",ai:false,tasks:[{s:"Exit your role.",t:" Share one thing your character believed that you personally disagree with. Where did the role-play create real tension for you?"},{s:"Examine group dynamics.",t:" Where did your group get stuck? What broke it open? What specific leadership behavior made the biggest difference?"},{s:"Name the ethical tensions.",t:" What competing values surfaced in your scenario? Did your group resolve them, or just work around them?"},{s:"Apply Gen Z values.",t:" Seemiller & Grace identify key Gen Z values: civic engagement, diversity, pragmatism, collaboration. Which showed up? Which did your group bring?"}]}
+];
+const dels={1:[{id:'speech',name:"Board statement",label:"Verbal advocacy",desc:"A 3-minute spoken statement to the board: one data point, one student story, one alternative budget proposal. Assign a speaker before time is called."},{id:'memo',name:"Policy brief",label:"Written advocacy",desc:"A one-page brief: problem summary, two supporting data points, one concrete alternative to the proposed cut, and a named ask."},{id:'rp',name:"Negotiation roleplay",label:"Live simulation",desc:"One group member plays the board chair. The rest negotiate in real time for 3 minutes, then the 'board chair' shares what was most persuasive and why."}],
+2:[{id:'plan',name:"Program outline",label:"Strategic plan",desc:"Name the program, list three concrete activities, identify one employer partner to approach first, and define how success will be measured by semester's end."},{id:'pitch',name:"Elevator pitch",label:"Verbal pitch",desc:"A 2-minute pitch to the career services director: the problem in one sentence, your proposed solution, and one specific ask."},{id:'email',name:"Partnership email",label:"Written outreach",desc:"Draft an email to a specific local employer: who you are, what you're proposing, what you need from them, and why it benefits both sides."}],
+3:[{id:'stmt',name:"Joint statement",label:"Consensus document",desc:"3–4 sentences all four roles will agree to sign, plus one concrete action item each role commits to within 30 days."},{id:'plan',name:"Response plan",label:"Action plan",desc:"Three phases: immediate acknowledgment (this week), structural response (this month), systemic change (this semester). One named owner per phase."},{id:'dial',name:"Dialogue design",label:"Process proposal",desc:"Design a 60-minute dialogue session: format, who facilitates, three ground rules, and what a successful outcome looks like."}],
+4:[{id:'plan',name:"90-day plan",label:"Action plan",desc:"Three phases: immediate relief (week 1), structural support (month 1), long-term sustainability (month 3). One named owner and success metric per phase."},{id:'prop',name:"Funding proposal",label:"Written proposal",desc:"A one-page proposal to the two potential donors: the problem with data, proposed use of funds, how the match would work, and a timeline."},{id:'pitch',name:"Admin pitch",label:"Verbal pitch",desc:"A 3-minute pitch to the VP of Student Affairs: scope of the problem, your proposed solution, the specific resource or decision you need."}],
+5:[{id:'pol',name:"Revised policy",label:"Policy document",desc:"Keep what works, change two specific clauses, add one student-governance checkpoint. Written in plain language — no legal jargon."},{id:'ltr',name:"Open letter",label:"Public statement",desc:"A letter from student government: what the policy says, your concerns, what you're asking for, and how students can engage."},{id:'neg',name:"Negotiation sim",label:"Live simulation",desc:"One person plays the campus safety director. The group negotiates two specific policy changes in 4 minutes, then the 'director' explains what moved them."}],
+6:[{id:'plan',name:"24-hour plan",label:"Crisis plan",desc:"One immediate action, one social media statement, and one community forum design — all implementable within 24 hours."},{id:'stmt',name:"Community statement",label:"Written communication",desc:"What happened, how you're responding, what support is available, and what students can expect next."},{id:'forum',name:"Forum design",label:"Process proposal",desc:"Design a 90-minute community forum: format, facilitator plan, how mental health support will be present, and three opening discussion questions."}],
+7:[{id:'net',name:"Support network",label:"Resource design",desc:"Three confidential resources for affected students, one ally training module outline, and one specific ask for the sympathetic legislator's visit."},{id:'guide',name:"Know your rights guide",label:"Practical guide",desc:"A plain-language one-pager for affected students: three steps if approached by enforcement, key rights, and where to get help. In two languages."},{id:'camp',name:"Ally campaign",label:"Awareness plan",desc:"A one-week campus awareness campaign: what allies should know, two concrete actions they can take, and a social media message they can share."}],
+8:[{id:'evt',name:"Event proposal",label:"Event design",desc:"Title, format (not a debate), three ground rules, facilitator name/role. The group must reach consensus — if one role vetoes, the proposal fails."},{id:'stmt',name:"Joint statement",label:"Consensus document",desc:"A brief statement all roles can sign: acknowledges the tension, commits to one concrete action, invites community participation."},{id:'series',name:"Dialogue series",label:"Program plan",desc:"A three-session dialogue series: themes, format, facilitator, and how you'll know if it's working."}],
+9:[{id:'memo',name:"Policy memo",label:"Policy document",desc:"One immediate action (this week), one medium-term goal (this semester), one structural change (this academic year). Named owner and success metric for each."},{id:'prop',name:"Budget proposal",label:"Funding request",desc:"A request to the VP of Finance for restroom conversion: scope, cost, student impact data, and an alternative if full funding isn't available."},{id:'plan',name:"Implementation plan",label:"Action plan",desc:"A phased plan for all three issues: what happens in the first 30, 60, and 90 days, and who owns each piece."}],
+10:[{id:'proto',name:"Support protocol",label:"Practical guide",desc:"Three steps a student can take if approached by enforcement, one resource card (in two languages), one talking point for ally students."},{id:'stmt',name:"Campus statement",label:"Public communication",desc:"A statement that stays within legal limits while expressing support: what the university can and cannot do, and where students can get help."},{id:'train',name:"Ally training outline",label:"Program design",desc:"A 45-minute ally training session: learning objectives, three key scenarios allies should know how to handle, and how you'll recruit participants."}],
+11:[{id:'prop',name:"Revised proposal",label:"Policy document",desc:"Keeps the core goal, adds two specific accommodations for affected groups, and includes one incentive (not a penalty) to drive adoption."},{id:'camp',name:"Engagement campaign",label:"Campaign plan",desc:"A one-semester campaign: three specific tactics, which groups each is designed to reach, and how you'll track behavior change."},{id:'neg',name:"Stakeholder negotiation",label:"Live simulation",desc:"One person plays the resistant trustee. The group negotiates for 4 minutes, then the 'trustee' explains what moved them."}],
+12:[{id:'plan',name:"First-step plan",label:"Action plan",desc:"One sourcing change that can happen this semester, one transparency measure, and one sentence the communications rep can say publicly today."},{id:'brief',name:"Supplier brief",label:"Negotiation prep",desc:"A brief to take into a meeting with the current supplier: what you know, what you're asking, what you'll do if they don't, and your timeline."},{id:'stmt',name:"Public statement",label:"Written communication",desc:"A statement for campus media: what the investigation found, what the university commits to change, by when, and how students will know it happened."}],
+13:[{id:'memo',name:"Policy memo",label:"Policy document",desc:"Current policy status, one proposed change with rationale, one risk you're accepting, one communication strategy. All four roles must initial — or note dissent."},{id:'brief',name:"Decision brief",label:"Recommendation",desc:"A one-page brief for the VP of Student Conduct: the legal landscape, three options with tradeoffs, and a clear recommendation with rationale."},{id:'forum',name:"Student forum",label:"Event design",desc:"Design a 60-minute campus forum: format, discussion questions, how you'll present legal complexity without taking a political position."}],
+14:[{id:'plan',name:"Crisis response plan",label:"Action plan",desc:"A 72-hour response: one immediate housing solution, one communication to affected students, and one longer-term policy change to prevent recurrence. Named owner per action."},{id:'letter',name:"Student advocacy letter",label:"Written advocacy",desc:"A letter from student government to the president: what happened, who is most harmed, three specific demands, and a deadline for response."},{id:'brief',name:"Stakeholder press briefing",label:"Live simulation",desc:"One person plays a campus journalist. The group holds a 4-minute press briefing, then the 'journalist' shares what was convincing and what raised more questions."}],
+15:[{id:'plan',name:"Sustainability reconciliation plan",label:"Action plan",desc:"A plan that keeps the AI systems but offsets their impact: one immediate reduction measure, one medium-term investment, and one transparent public commitment with a measurable target."},{id:'stmt',name:"Public statement",label:"Written communication",desc:"A statement that honestly addresses the findings, acknowledges the tension between innovation and sustainability, and outlines next steps without making promises the university can't keep."},{id:'award',name:"Award acceptance dilemma",label:"Live simulation",desc:"One person plays the award committee chair who has seen the story. The group must decide in real time whether to accept, defer, or decline the award and defend that decision."}]};
+const scs=[
+  {id:1,title:"The budget cut",tag:"Equity & access",time:"25 min",size:"4 students",trigger:"The provost announces a 15% budget reduction. The first proposed cut: the Center for Multicultural Affairs, which serves 400+ students. You have 48 hours before the board vote.",roles:[{name:"Student body president",desc:"Must maintain relationships with administration while representing all students"},{name:"Director of the affected center",desc:"Has data on student outcomes; fears job loss; wants to advocate but can't be seen as self-serving"},{name:"Budget committee rep",desc:"Believes cuts are necessary; skeptical of advocacy without data"},{name:"First-gen student advocate",desc:"Personal stake; energized but risks being dismissed as 'too emotional'"}],constraints:["You cannot simply say 'don't cut anything' — you must propose what gets reduced instead","Two board members are publicly opposed to DEI initiatives","A local news reporter has reached out for comment"],theories:["Adaptive leadership","Coalition building","Stakeholder analysis"]},
+  {id:2,title:"Careers in a downturn",tag:"Financial security",time:"25 min",size:"4 students",trigger:"Graduation is 6 months away. Alumni surveys show only 38% of last year's grads found field-relevant work within a year. Career services has a $2,000 discretionary budget left for the semester.",roles:[{name:"Senior class president",desc:"Fielding anxious messages from classmates daily; wants results fast"},{name:"Career services coordinator",desc:"Limited budget; cautious about overpromising; has existing employer relationships"},{name:"Local small business owner (alumni)",desc:"Wants to help but needs interns who are 'job-ready,' not just credentialed"},{name:"Student in a low-hiring major",desc:"Feels invisible in generic career prep; needs tailored support"}],constraints:["Any program must launch within 60 days or lose funding","You cannot require employers to pay interns — stipends must come from the $2,000 budget","One faculty member has publicly criticized the plan as 'selling out students to business interests'"],theories:["Servant leadership","Systems thinking","Resource mobilization"]},
+  {id:3,title:"The microaggression report",tag:"Racial equity",time:"30 min",size:"4 students",trigger:"The Black Student Union submits a 12-page report documenting 47 incidents of racial microaggressions in three academic departments over one semester. The report is now circulating on social media.",roles:[{name:"Student government president",desc:"Caught between wanting systemic change and not alienating faculty allies"},{name:"BSU president",desc:"Compiled the report; wants accountability, not just awareness training"},{name:"Dept chair (named in report)",desc:"Defensive; willing to 'do something' but resists external mandates"},{name:"Dean of students",desc:"Legally cautious; worried about confidentiality and due process"}],constraints:["Faculty cannot be compelled to attend training — it must be voluntary or incentivized","The report names individuals by role (not name); some feel this is still identifying","A student journalist wants a quote from every role in the room"],theories:["Transformational leadership","Dialogue across difference","Interest-based negotiation"]},
+  {id:4,title:"Food and housing crisis",tag:"Financial security",time:"30 min",size:"4 students",trigger:"A campus survey reveals 1 in 3 students experienced food insecurity last semester. A student collapsed in class and later told the ER it was due to not eating for two days. The story made the campus paper.",roles:[{name:"Student welfare committee chair",desc:"Has the story but needs a sustainable solution, not a one-time food drive"},{name:"VP of student affairs",desc:"Has discretionary funds but must justify expenditures to the president"},{name:"Resident advisor",desc:"Sees the problem daily; has student trust but no authority over resources"},{name:"Student facing insecurity (invited to advise)",desc:"Willing to share experience but has conditions: no public identification"}],constraints:["A food pantry requires a dedicated space — facilities has one room available but it's currently storage","Any emergency aid fund needs a clear, non-stigmatizing application process","Two donors have offered to give — but only if the university 'matches' the gift"],theories:["Servant leadership","Human-centered design","Asset-based community development"]},
+  {id:5,title:"Speech and safety in conflict",tag:"Governance",time:"30 min",size:"4 students",trigger:"After two off-campus incidents, the university institutes a 'prior approval' policy for all student gatherings over 20 people. Three student groups have already canceled events. A protest is forming.",roles:[{name:"Student government VP of external affairs",desc:"Believes in free expression; also understands legal liability after last year's incident"},{name:"Campus safety director",desc:"Wrote the policy; open to revisions but needs something defensible"},{name:"Leader of a student group whose event was canceled",desc:"Feels targeted; has a lawyer-parent threatening a lawsuit"},{name:"Student trustee",desc:"Sits on the board; must represent students while also honoring governance process"}],constraints:["The university's legal counsel has said the original policy will likely hold in court","Three faculty have signed a letter calling the policy unconstitutional","A student referendum is being organized — it could embarrass leadership publicly"],theories:["Civic leadership","Principled negotiation","Shared governance"]},
+  {id:6,title:"After the shooting",tag:"Wellbeing & safety",time:"30 min",size:"4–5 students",trigger:"A mass shooting occurs at a university 40 miles away. By noon, your campus is flooded with distressed students, canceled classes, and a petition demanding 'immediate action' with 900 signatures by 3pm.",roles:[{name:"Student body president",desc:"Receiving calls from parents, reporters, and student leaders simultaneously"},{name:"Director of counseling services",desc:"Staff is already at capacity; worried about trauma-informed response vs. reactive security theater"},{name:"Campus security chief",desc:"Under pressure to announce visible safety measures; wants to avoid panic"},{name:"Student mental health advocate",desc:"Adamant that more police is not the answer; wants community care frameworks"}],constraints:["Any policy change announced today must be implemented within 72 hours or it will seem empty","One trustee has already tweeted that the university needs 'armed guards at every entrance'","A vigil is planned for tonight — you must decide whether to officially endorse it"],theories:["Crisis leadership","Trauma-informed practice","Community trust-building"]},
+  {id:7,title:"Visa in limbo",tag:"Human rights",time:"25 min",size:"4 students",trigger:"A federal policy change threatens to revoke student visas for international students enrolled in more than one online course. 340 students on your campus are potentially affected. Several have begun looking at transfer options.",roles:[{name:"International student association president",desc:"Terrified but energized to act; needs to channel fear productively"},{name:"Registrar's office rep",desc:"Must comply with federal law; navigating what's required vs. what's optional"},{name:"Campus immigration attorney (pro bono)",desc:"Can advise legally but cannot advocate publicly without risk to her license"},{name:"Domestic student ally",desc:"Wants to help but keeps centering themselves; needs redirection"}],constraints:["The university cannot publicly defy federal policy","Individual student records are protected — you cannot mass-communicate specific risk","Two local legislators have offered to visit campus — one sympathetic, one opposed"],theories:["Advocacy leadership","Coalition building","Ethical boundaries in leadership"]},
+  {id:8,title:"Campus after the election",tag:"Governance",time:"25 min",size:"4 students",trigger:"A national election has split your campus. Two student organizations have stopped collaborating. A third group organized a mock 'victory rally' that another group called 'intimidating.' The president's office wants student leaders to 'do something' before mid-terms.",roles:[{name:"Student government president",desc:"Must appear nonpartisan while their own views are well-known"},{name:"Leader of the 'winning' group",desc:"Feels their celebration was policed while others' anger was tolerated"},{name:"Leader of the opposing group",desc:"Feels unsafe and unheard; skeptical of any 'dialogue' that centers the other side"},{name:"Campus civic engagement coordinator",desc:"Has facilitation training; worried about tokenistic dialogue events"}],constraints:["Any forum must be genuinely voluntary — forced dialogue backfires","You cannot take positions on the election outcome in your official capacity","One local journalist plans to write a story regardless of what you do"],theories:["Civic leadership","Dialogue facilitation","Nonpartisan leadership"]},
+  {id:9,title:"Restrooms and healthcare",tag:"LGBTQ+ rights",time:"30 min",size:"4 students",trigger:"Three transgender students submit formal complaints: one was verbally harassed in a gendered restroom, one cannot access hormone therapy through campus health, and one was misgendered repeatedly in class with no instructor response.",roles:[{name:"Student diversity council chair",desc:"Wants systemic change, not apologies; needs wins that last beyond this semester"},{name:"Campus health director",desc:"Open to expanding services but faces scope-of-practice and insurance constraints"},{name:"Facilities manager",desc:"Has four restrooms that could be converted; each costs $8,000 and there's no line-item budget"},{name:"Affected student (invited to advise)",desc:"Exhausted by being asked to educate; wants action, not another committee"}],constraints:["State law currently limits some gender-affirming services — campus health must stay compliant","The restroom conversion requires approval from the VP of finance","One faculty senator has circulated a petition opposing 'ideological changes to campus infrastructure'"],theories:["Inclusive leadership","Policy advocacy","Accountability frameworks"]},
+  {id:10,title:"Undocumented and afraid",tag:"Immigration",time:"30 min",size:"4 students",trigger:"Federal immigration enforcement conducts activity near campus. Three undocumented students stop attending class out of fear. A faculty member reports one student is considering dropping out.",roles:[{name:"Student government president",desc:"Wants to declare campus a 'sanctuary' — but doesn't know what that means legally"},{name:"General counsel's office rep",desc:"Must protect the institution; cannot promise more than the law allows"},{name:"Undocumented student services coordinator",desc:"Knows what students need; worried that public statements increase risk, not safety"},{name:"Allyship training facilitator",desc:"Ready to mobilize domestic students but has never managed this level of urgency"}],constraints:["The university cannot obstruct federal law enforcement","Any 'know your rights' materials must be vetted by legal","A student has given an anonymous interview to a national outlet — it publishes tomorrow"],theories:["Ethical leadership","Community care","Risk communication"]},
+  {id:11,title:"The sustainability divide",tag:"Sustainability",time:"25 min",size:"4 students",trigger:"The sustainability committee proposes eliminating single-use plastics in the dining hall by next semester. Student athletes say the proposal will hurt their training routines. Greek life says it adds cost burdens. The committee's petition has 1,200 signatures.",roles:[{name:"Sustainability committee chair",desc:"Has the data on waste impact; frustrated by what feels like convenience over conscience"},{name:"Student athlete council rep",desc:"Not opposed to sustainability; resents being made the villain; needs workable alternatives"},{name:"Dining services manager",desc:"Must implement whatever is decided; knows what's actually operationally feasible"},{name:"Greek council president",desc:"Chapter budgets are tight; willing to engage if they don't feel lectured"}],constraints:["The proposal deadline is the next board meeting — 3 weeks away","A local environmental group has already publicized the committee's plan","One trustee's family has a contract with the current plastics supplier"],theories:["Collaborative leadership","Change management","Stakeholder engagement"]},
+  {id:12,title:"What's on our plates",tag:"Sustainability",time:"25 min",size:"4 students",trigger:"The campus newspaper publishes an investigation: 70% of campus dining meat comes from factory farms with documented animal welfare violations. Three students go viral sharing the story. Dining services revenue is already down 12% this year.",roles:[{name:"Ethical sourcing advocate (student)",desc:"Has contacts with local farms; wants fast, visible change"},{name:"Dining services director",desc:"Already knows about the sourcing; has tried to change it; cost is the barrier"},{name:"Student who relies on dining for all meals",desc:"Worries that 'ethical food' means smaller portions and higher prices"},{name:"Campus communications rep",desc:"Trying to get ahead of the story; needs something real to say — not just 'we're reviewing'"}],constraints:["Fully switching suppliers would raise dining costs by an estimated 18%","Two student senators have proposed defunding dining's marketing budget until changes are made","A documentary crew has asked for access to the dining kitchen for a segment"],theories:["Ethical leadership","Stakeholder negotiation","Transparent communication"]},
+  {id:13,title:"The legal gray zone",tag:"Governance",time:"30 min",size:"4 students",trigger:"Your state legalizes recreational marijuana. Federal law still prohibits it. Campus policy bans all marijuana use. Three students were just cited under the old policy — and are appealing, arguing the state law changed the picture.",roles:[{name:"Student judicial affairs rep",desc:"Enforces current policy but believes it's now outdated and inconsistently applied"},{name:"Campus health educator",desc:"Sees both health risk and harm from criminalization; wants education-first approach"},{name:"Student cited under current policy",desc:"Feels targeted; other students use with no consequence; willing to share story publicly"},{name:"VP of student conduct",desc:"Must protect the institution from federal funding risk; cannot appear to condone use"}],constraints:["Federal financial aid depends on compliance with federal drug-free campus requirements","Neighboring universities have adopted three different approaches — none has been challenged yet","A state legislator has sent a letter requesting the university 'align with state law'"],theories:["Ethical leadership","Policy analysis","Risk management"]},
+  {id:14,title:"No room on campus",tag:"Financial security",time:"30 min",size:"4 students",trigger:"A surge in enrollment has left 340 incoming students without guaranteed on-campus housing two weeks before the semester begins. Students who accepted housing offers are now being told those offers may not be honored. A petition with 1,800 signatures is circulating, and three local news outlets have reached out for comment.",roles:[{name:"Director of Residence Life",desc:"Knows the shortage was predictable months ago; navigating institutional embarrassment while trying to find real solutions fast"},{name:"Student Government Housing Advocate",desc:"Fielding panicked messages from affected students; wants accountability but also needs to protect relationships with administration"},{name:"First-year student affected by the shortage",desc:"Has no local family to stay with; the situation is genuinely threatening their ability to attend; willing to speak publicly"},{name:"VP of Enrollment Management",desc:"Oversaw the admissions surge that created the problem; defensive but aware the university's reputation is now at stake"}],constraints:["The university cannot house students in academic buildings due to fire code and liability","Two local hotels have offered emergency rooms at cost, but the university has no budget line to cover it","A class action lawsuit threat has been floated by a parent attorney on social media"],theories:["Crisis leadership","Institutional accountability","Stakeholder trust"]},
+  {id:15,title:"The AI energy problem",tag:"Sustainability",time:"30 min",size:"4 students",trigger:"A student-led sustainability audit reveals that your university's new AI-powered campus systems have increased electricity consumption by 22%, erasing five years of sustainability progress. The findings are published in the campus paper the same week the university is scheduled to receive a regional sustainability award.",roles:[{name:"Sustainability Committee Chair",desc:"Authored the original sustainability roadmap; furious that AI adoption bypassed environmental review; wants the award deferred until the campus addresses the findings"},{name:"Chief Information Officer",desc:"Championed the AI systems; believes the long-term efficiency gains will outweigh the short-term energy costs; worried about being scapegoated"},{name:"Student journalist who broke the story",desc:"Has a follow-up piece ready to publish; wants a substantive response from leadership, not a PR statement"},{name:"Faculty member from Computer Science",desc:"Uses the AI research tools daily; skeptical that slowing AI adoption is the right answer; has data on carbon offset possibilities"}],constraints:["The sustainability award ceremony is in 10 days and withdrawing now would generate negative press","The AI systems are locked into 3-year vendor contracts that cannot be exited without significant financial penalty","A national environmental advocacy group has flagged the story and is considering a public response"],theories:["Ethical leadership","Systems thinking","Transparent communication"]}
+];
+async function load(){try{const r=await window.storage.get(SK,true);claims=r?JSON.parse(r.value):{};}catch(e){claims={};}}
+async function save(){try{await window.storage.set(SK,JSON.stringify(claims),true);}catch(e){toast('Storage error');}}
+async function enter(){
+  const n=document.getElementById('inn').value.trim();
+  const g=document.getElementById('ing').value.trim();
+  if(!n||n.length<2){toast('Please enter your full name');return;}
+  if(!g){toast('Please enter your group name');return;}
+  const b=document.querySelector('.bgo');b.disabled=true;b.innerHTML='<span class="sp"></span>Loading...';
+  await load();user=n;grp=g;cid=null;
+  for(const[id,arr]of Object.entries(claims)){
+    if(Array.isArray(arr)&&arr.some(d=>d.group&&d.group.toLowerCase()===g.toLowerCase())){cid=parseInt(id);break;}
+  }
+  document.getElementById('gate').style.display='none';
+  document.querySelector('.overview-card').style.display='none';
+  document.getElementById('sb').classList.add('vis');
+  document.getElementById('sbg').textContent=g;
+  if(location.search.includes('fac=1'))document.getElementById('fac').classList.add('vis');
+  try{const sv=localStorage.getItem(STP+g);if(sv!==null)step=parseInt(sv);}catch(e){}
+  try{const dv=localStorage.getItem(DKP+g);if(dv)cdel=dv;}catch(e){}
+  if(cid){showSim(cid);}else{showPick();}
+  setInterval(async()=>{await load();updSB();rendGrid();},5000);
+}
+function updSB(){
+  const total=scs.length;
+  const full=Object.values(claims).filter(arr=>Array.isArray(arr)&&arr.length>=2).length;
+  const av=total-full;
+  document.getElementById('sba').textContent=av+' of '+total+' available';
+  const b=document.getElementById('sbb');
+  if(cid){const s=scs.find(x=>x.id===cid);b.textContent='Your scenario: '+s.title;b.classList.add('vis');}
+}
+function showPick(){
+  document.getElementById('pv').style.display='block';
+  document.getElementById('sv').style.display='none';
+  updSB();rendGrid();
+}
+function rendGrid(){
+  document.getElementById('cg').innerHTML=scs.map(s=>{
+    const arr=claims[s.id]||[];
+    const im=cid===s.id;
+    const count=Array.isArray(arr)?arr.length:0;
+    const isFull=count>=2&&!im;
+    const isPartial=count===1&&!im;
+    let cls='sc'+(im?' mn':isFull?' tk':'');
+    let foot='';
+    if(im)foot='<span class="mnb">Your group\'s scenario</span>';
+    else if(isFull)foot='<span class="tkb">Full — 2 of 2 groups</span>';
+    else if(isPartial&&!cid)foot='<span style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;"><span style="font-size:11px;color:#8c6a00;font-weight:500;">1 of 2 groups</span><button class="bpk" onclick="openM('+s.id+',event)">View & claim</button></span>';
+    else if(!cid)foot='<button class="bpk" onclick="openM('+s.id+',event)">View & claim</button>';
+    else foot='<span style="font-size:11px;color:var(--ink-light);font-style:italic;">Scenario taken</span>';
+    return'<div class="'+cls+'" onclick="'+((!isFull&&!im&&!cid)?'openM('+s.id+',event)':'')+'"><div class="scn">Scenario '+s.id+'</div><div class="sct">'+s.title+'</div><div class="sctg">'+s.tag+'</div><div class="scs">'+s.trigger.substring(0,95)+(s.trigger.length>95?'...':'')+'</div><div class="scf"><span>'+s.time+' · '+s.size+'</span>'+foot+'</div></div>';
+  }).join('');
+}
+function openM(id,ev){
+  if(ev)ev.stopPropagation();if(cid)return;
+  const arr=claims[id]||[];
+  if(arr.length>=2){toast('This scenario is full');return;}
+  mid=id;const s=scs.find(x=>x.id===id);
+  document.getElementById('mey').textContent=s.tag+' · '+s.time;
+  document.getElementById('mti').textContent=s.title;
+  document.getElementById('mtr').textContent=s.trigger;
+  document.getElementById('mroles').innerHTML=s.roles.map(r=>'<div class="rc"><div class="rcn">'+r.name+'</div><div class="rcd">'+r.desc+'</div></div>').join('');
+  document.getElementById('mcon').innerHTML=s.constraints.map(c=>'<li>'+c+'</li>').join('');
+  document.getElementById('mth').innerHTML=s.theories.map(t=>'<span class="tpl">'+t+'</span>').join('');
+  document.getElementById('mmeta').textContent=s.size+(arr.length===1?' · 1 group already working this scenario':'');
+  const b=document.getElementById('bcf');b.textContent='Claim for our group';b.disabled=false;
+  document.getElementById('ov').classList.add('open');
+}
+function closeModal(ev){if(!ev||ev.target===document.getElementById('ov')){document.getElementById('ov').classList.remove('open');mid=null;}}
+async function claimIt(){
+  if(!mid||!user)return;
+  const b=document.getElementById('bcf');b.disabled=true;b.innerHTML='<span class="sp"></span>Claiming...';
+  await load();
+  const arr=claims[mid]||[];
+  if(arr.length>=2){toast('Just filled — choose another');closeModal();rendGrid();return;}
+  if(cid){toast('Your group already has a scenario');closeModal();return;}
+  claims[mid]=[...arr,{name:user,group:grp}];
+  await save();
+  cid=mid;closeModal();
+  document.getElementById('pv').style.display='none';
+  showSim(cid);toast('Scenario claimed for '+grp);
+}
+function showSim(id){
+  const s=scs.find(x=>x.id===id);
+  document.getElementById('sv').style.display='block';
+  document.getElementById('svey').innerHTML='Your scenario · '+grp+' &nbsp;<span class="tip-wrap"><span style="font-size:10px;color:rgba(245,242,235,.45);cursor:help;border-bottom:1px dashed rgba(245,242,235,.25);">What is a triggering incident?</span><span class="tip-box">A triggering incident is the specific event that creates urgency and forces a decision. It grounds the scenario in a realistic moment rather than an abstract issue. Good leaders learn to read when a situation has become critical.</span></span>';
+  document.getElementById('svti').textContent=s.title;
+  document.getElementById('svtr').textContent=s.trigger;
+  document.getElementById('svtag').textContent=s.tag;
+  document.getElementById('svtm').textContent=s.time;
+  document.getElementById('svsz').textContent=s.size;
+  const lbl='font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:8px;display:flex;align-items:center;gap:5px;';
+  const tips={
+    roles:'A role is a character with a specific position, goal, and blind spot. Your job is to think, speak, and advocate from that perspective — even when you personally disagree with them.',
+    constraints:'Constraints are the conditions you cannot change. They exist to make the problem realistic — real leaders rarely get to work in ideal conditions. Your solution must work within these limits.'
+  };
+  document.getElementById('rrb').innerHTML=
+    '<div style="margin-bottom:1.1rem;"><div style="'+lbl+'">Roles<span class="tip-wrap"><span class="tip-q">?</span><span class="tip-box">'+tips.roles+'</span></span></div><div style="display:flex;flex-direction:column;gap:6px;">'+s.roles.map(r=>'<div class="rc"><div class="rcn">'+r.name+'</div><div class="rcd">'+r.desc+'</div></div>').join('')+'</div></div>'+
+    '<div><div style="'+lbl+'">Constraints<span class="tip-wrap"><span class="tip-q">?</span><span class="tip-box">'+tips.constraints+'</span></span></div><ul class="cl">'+s.constraints.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>';
+  rendDel(id);updSB();rendStep();
+}
+function rendDel(id){
+  const opts=dels[id]||[];
+  const grid=document.getElementById('delg');
+  const cho=document.getElementById('dcho');
+  grid.innerHTML=opts.map(o=>'<div class="dopt'+(cdel===o.id?' sel':'')+'" onclick="chDel(\''+o.id+'\','+id+')"><div class="dck">✓</div><div class="dopl">'+o.label+'</div><div class="dopn">'+o.name+'</div><div class="dopd">'+o.desc+'</div></div>').join('');
+  if(cdel){
+    const sel=opts.find(o=>o.id===cdel);
+    if(sel){
+      cho.innerHTML='<strong>'+sel.name+'</strong> — '+sel.desc
+        +'<br><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">'
+        +'<button class="bchg" onclick="chgDel()">Change selection</button>'
+        +'<button class="bclaude" onclick="openClaude()"><span class="bclaude-icon">✦</span> Get structure help from Claude ↗</button>'
+        +'</div>'
+        +'<p style="font-size:11px;color:var(--ink-light);margin-top:8px;line-height:1.5;">The prompt that opens is pre-loaded with your group\'s scenario. Send it as-is for the most relevant guidance — editing it may reduce how useful Claude\'s response is.</p>';
+      cho.classList.add('vis');grid.style.display='none';
+    }
+  }
+}
+function openClaude(){
+  const s=scs.find(x=>x.id===cid);
+  if(!s||!cdel)return;
+  const dels_flat={
+    1:{speech:"board statement",memo:"one-page policy brief",rp:"live negotiation roleplay"},
+    2:{plan:"program outline",pitch:"elevator pitch",email:"partnership email"},
+    3:{stmt:"joint statement with action items",plan:"three-phase response plan",dial:"dialogue session design"},
+    4:{plan:"90-day action plan",prop:"funding proposal",pitch:"admin pitch"},
+    5:{pol:"revised policy document",ltr:"open letter",neg:"live negotiation simulation"},
+    6:{plan:"24-hour crisis plan",stmt:"community statement",forum:"community forum design"},
+    7:{net:"support network design",guide:"know your rights guide",camp:"ally awareness campaign"},
+    8:{evt:"event proposal",stmt:"joint statement",series:"dialogue series plan"},
+    9:{memo:"policy memo",prop:"budget proposal",plan:"phased implementation plan"},
+    10:{proto:"student support protocol",stmt:"campus statement",train:"ally training outline"},
+    11:{prop:"revised sustainability proposal",camp:"stakeholder engagement campaign",neg:"live negotiation simulation"},
+    12:{plan:"first-step action plan",brief:"supplier negotiation brief",stmt:"public statement"},
+    13:{memo:"policy recommendation memo",brief:"decision brief",forum:"student forum design"},
+    14:{plan:"crisis response plan",letter:"student advocacy letter",brief:"stakeholder press briefing"},
+    15:{plan:"sustainability reconciliation plan",stmt:"public statement",award:"award acceptance dilemma"}
+  };
+  const delName=(dels_flat[cid]&&dels_flat[cid][cdel])||cdel;
+  const roles=s.roles.map(r=>r.name).join(', ');
+  const constraints=s.constraints.join(' | ');
+  const prompt=`I'm a student in a Global Leadership Seminar working on a problem-based learning simulation. My group has been assigned the following scenario and needs help understanding the structure of our deliverable before we complete it ourselves.
+
+Our scenario: "${s.title}"
+The situation: ${s.trigger}
+Our group's roles: ${roles}
+Key constraints we must work within: ${constraints}
+
+Our deliverable: ${delName}
+
+Before we start writing, can you do three things?
+
+1. Explain what a ${delName} is — what it's for, who the audience typically is, and what makes one effective in a real leadership or professional context.
+
+2. Show us a brief example outline or skeleton of what a strong ${delName} looks like — just the structure, not filled-in content.
+
+3. Then ask us questions to draw out our group's own thinking before you help us build ours. Mix two types: some open-ended questions that ask us to reason through our position (e.g. "What do you think the root cause of this problem is?"), and some choice-based questions that present 2–3 options and ask us to pick and explain (e.g. "Should your tone be (a) urgent and direct, (b) collaborative and diplomatic, or (c) cautious and evidence-first — and why does your scenario call for that?"). The choice-based questions help us understand what options even exist; the open-ended ones push us to think for ourselves. Use both.
+
+Please don't write the deliverable for us. Guide us through it.`;
+  const url='https://claude.ai/new?q='+encodeURIComponent(prompt);
+  window.open(url,'_blank','noopener');
+}
+function chDel(id,scId){
+  cdel=id;try{localStorage.setItem(DKP+grp,id);}catch(e){}
+  rendDel(scId);toast('Deliverable selected');
+}
+function chgDel(){
+  cdel=null;
+  document.getElementById('dcho').classList.remove('vis');
+  document.getElementById('delg').style.display='grid';
+  if(cid)rendDel(cid);
+}
+function rendStep(){
+  const st=steps[step];
+  document.getElementById('prog-bar').innerHTML=steps.map((_,i)=>'<div class="prog-dot'+(i<step?' done':i===step?' act':'')+'"></div>').join('');
+  document.getElementById('stey').textContent=st.ey;document.getElementById('stey').style.color=st.col;
+  document.getElementById('stti').textContent=st.ti;
+  document.getElementById('stde').textContent=st.de;
+  const ab=document.getElementById('aib');
+  if(st.ai){ab.style.display='flex';document.getElementById('aitx').innerHTML='<strong>AI assistance encouraged.</strong> '+st.aiText;}
+  else ab.style.display='none';
+  document.getElementById('tasks').innerHTML=st.tasks.map(t=>'<div class="task"><div class="tdot"></div><div class="ttx"><strong>'+t.s+'</strong>'+t.t+'</div></div>').join('');
+  document.getElementById('sni').textContent='Step '+(step+1)+' of '+steps.length;
+  document.getElementById('bprev').disabled=step===0;
+  const bnxt=document.getElementById('bnxt');
+  if(step===steps.length-1){
+    bnxt.textContent='Finish simulation →';
+    bnxt.onclick=completeSimulation;
+  } else {
+    bnxt.textContent='Next →';
+    bnxt.onclick=()=>nav(1);
+  }
+  setDelAccordion(step>=3);
+}
+function completeSimulation(){
+  document.getElementById('prog-bar').innerHTML=steps.map(()=>'<div class="prog-dot done"></div>').join('');
+  document.querySelector('.stcard').style.display='none';
+  document.getElementById('completion-banner').style.display='block';
+  document.getElementById('completion-banner').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function toggleDel(){
+  const inner=document.getElementById('delbd-inner');
+  const arrow=document.getElementById('del-arrow');
+  const open=inner.style.display==='none'||inner.style.display==='';
+  inner.style.display=open?'block':'none';
+  arrow.classList.toggle('open',open);
+}
+function setDelAccordion(open){
+  const inner=document.getElementById('delbd-inner');
+  const arrow=document.getElementById('del-arrow');
+  if(!inner||!arrow)return;
+  inner.style.display=open?'block':'none';
+  arrow.classList.toggle('open',open);
+}
+function goStep(i){
+  step=i;
+  try{localStorage.setItem(STP+grp,i);}catch(e){}
+  document.querySelector('.stcard').style.display='block';
+  document.getElementById('completion-banner').style.display='none';
+  rendStep();
+}
+function nav(d){goStep(Math.max(0,Math.min(steps.length-1,step+d)));}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+function resetSession(){
+  if(cid&&!confirm('You\'ve already claimed a scenario for '+grp+'. Going back won\'t release that claim — your group\'s scenario will still be reserved. Continue?'))return;
+  user=null;grp=null;cid=null;cdel=null;step=0;
+  document.getElementById('sb').classList.remove('vis');
+  document.getElementById('pv').style.display='none';
+  document.getElementById('sv').style.display='none';
+  document.getElementById('sbb').classList.remove('vis');
+  document.getElementById('gate').style.display='block';
+  document.querySelector('.overview-card').style.display='block';
+  const btn=document.querySelector('.bgo');btn.disabled=false;btn.textContent='Enter session';
+  document.getElementById('inn').value='';
+  document.getElementById('ing').value='';
+  document.getElementById('inn').focus();
+}
+document.getElementById('site-title').addEventListener('click',()=>{
+  titleClicks++;
+  clearTimeout(titleTimer);
+  titleTimer=setTimeout(()=>{
+    const n=titleClicks;titleClicks=0;
+    if(n>=3)previewMode?exitPreview():enterPreview();
+  },400);
+});
+async function enterPreview(){
+  previewMode=true;
+  await load();
+  document.getElementById('gate').style.display='none';
+  document.getElementById('sb').style.display='none';
+  document.getElementById('preview-banner').classList.add('vis');
+  document.getElementById('sv').style.display='none';
+  document.getElementById('pv').style.display='block';
+  document.getElementById('cg').innerHTML=scs.map(s=>{
+    const d=claims[s.id];
+    const taken=!!d;
+    return'<div class="sc'+(taken?' tk':'')+'" style="'+(taken?'':'cursor:default;')+'">'
+      +'<div class="scn">Scenario '+s.id+'</div>'
+      +'<div class="sct">'+s.title+'</div>'
+      +'<div class="sctg">'+s.tag+'</div>'
+      +'<div class="scs">'+s.trigger.substring(0,95)+(s.trigger.length>95?'...':'')+'</div>'
+      +'<div class="scf"><span>'+s.time+' · '+s.size+'</span>'
+      +(taken?'<span class="tkb">Claimed</span>':'<span style="font-size:11px;color:var(--green);font-weight:500;">Available</span>')
+      +'</div></div>';
+  }).join('');
+}
+function exitPreview(){
+  previewMode=false;
+  document.getElementById('preview-banner').classList.remove('vis');
+  document.getElementById('pv').style.display='none';
+  document.getElementById('sb').style.display='';
+  if(user){
+    document.getElementById('sb').classList.add('vis');
+    if(cid){showSim(cid);}else{showPick();}
+  }else{
+    document.getElementById('gate').style.display='block';
+  }
+}
+function toggleResources(){
+  const hidden=document.querySelectorAll('.res-hidden');
+  const btn=document.getElementById('res-toggle-btn');
+  const count=document.getElementById('res-count');
+  const isCollapsed=hidden[0].style.display==='none'||hidden[0].style.display==='';
+  hidden.forEach(el=>el.style.display=isCollapsed?'block':'none');
+  btn.textContent=isCollapsed?'Show fewer resources':'Show all 9 resources';
+  count.textContent=isCollapsed?'Showing all 9':'Showing 3 of 9';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.res-hidden').forEach(el=>el.style.display='none');
+});
+document.getElementById('ing').addEventListener('keydown',e=>{if(e.key==='Enter')enter();});
+document.addEventListener('mouseover',e=>{
+  const wrap=e.target.closest('.tip-wrap');
+  if(!wrap)return;
+  const box=wrap.querySelector('.tip-box');
+  if(!box)return;
+  const r=wrap.getBoundingClientRect();
+  box.style.left=(r.left+r.width/2)+'px';
+  box.style.top=(r.top-8)+'px';
+  box.style.transform='translateX(-50%) translateY(-100%)';
+});
+</script>
+</body>
+</html>
